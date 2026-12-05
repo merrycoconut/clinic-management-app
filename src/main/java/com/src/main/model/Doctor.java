@@ -4,11 +4,14 @@ import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
@@ -43,7 +46,9 @@ public class Doctor {
     private String specialty;
 
     @ElementCollection
-    private List<String> doctorAvailableTimes;
+    @CollectionTable(name = "doctor_available_times", joinColumns = @JoinColumn(name = "doctor_id"))
+    @Column(name = "available_times")
+    private List<String> availableTimes;
 
     public Doctor() {
     }
@@ -54,7 +59,7 @@ public class Doctor {
         this.password = password;
         this.email = email;
         this.phone = phone;
-        this.doctorAvailableTimes = doctorAvailableTimes;
+        this.availableTimes = doctorAvailableTimes;
     }
 
     public Long getId() {
