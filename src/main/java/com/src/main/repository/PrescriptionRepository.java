@@ -7,6 +7,5 @@ import com.src.main.model.Prescription;
 import java.util.List;
 
 public interface PrescriptionRepository extends MongoRepository<Prescription, String>{
-
     public List<Prescription> findByAppointmentId(Long appointmentId);
 }
