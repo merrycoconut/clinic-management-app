@@ -3,11 +3,10 @@ package com.src.main.repository;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-
-import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.src.main.model.Appointment;
 
@@ -16,7 +15,7 @@ import jakarta.transaction.Transactional;
 public interface AppointmentRepository extends JpaRepository<Appointment, Long> {
 
     @Query("SELECT DISTINCT a FROM Appointment a "
-            + "LEFT JOIN FETCH a.doctor d LEFT JOIN FETCH d.doctorAvailableTimes "
+            + "LEFT JOIN FETCH a.doctor d LEFT JOIN FETCH d.availableTimes "
             + "WHERE a.doctor.id = :doctorId AND a.appointmentTime BETWEEN :start AND :end")
     public List<Appointment> findByDoctorIdAndAppointmentTimeBetween(@Param("doctorId") Long doctorId, @Param("start") LocalDateTime start, @Param("end") LocalDateTime end);
 
@@ -34,7 +33,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
 
     @Query("SELECT a FROM Appointment a LEFT JOIN FETCH a.doctor d LEFT JOIN FETCH a.patient p WHERE LOWER(d.name) LIKE LOWER(CONCAT('%',:doctorName, '%')) AND p.id = :patientId ")
     public List<Appointment> filterByDoctorNameAndPatientId(@Param("doctorName") String doctorName, @Param("patientId") Long patientId);
-    
+
     @Query("SELECT a FROM Appointment a LEFT JOIN FETCH a.doctor d LEFT JOIN FETCH a.patient p WHERE LOWER(d.name) LIKE LOWER(CONCAT('%', :doctorName, '%')) AND p.id = :patientId AND a.status = :status")
     public List<Appointment> filterByDoctorNameAndPatientIdAndStatus(@Param("doctorName") String doctorName, @Param("patientId") Long patientId, @Param("status") int status);
 }
