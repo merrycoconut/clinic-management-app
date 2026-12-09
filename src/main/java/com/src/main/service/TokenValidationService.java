@@ -6,8 +6,13 @@ import org.springframework.stereotype.Service;
 @Service
 public class TokenValidationService {
 
-    // todo
+    // Todo: token validation
     public boolean validateToken(String token, String role) {
+        return false;
+    }
+
+    // Todo: token validation
+    public boolean validateToken(String token) {
         return false;
     }
 }
