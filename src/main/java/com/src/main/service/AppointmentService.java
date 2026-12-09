@@ -15,7 +15,7 @@ import com.src.main.model.Appointment;
 import com.src.main.repository.AppointmentRepository;
 import com.src.main.repository.DoctorRepository;
 import com.src.main.repository.PatientRepository;
-import com.src.main.service.TokenValidationService;
+import com.src.main.service.TokenService;
 import com.src.main.service.ValidationService;
 
 @Service
@@ -26,10 +26,10 @@ public class AppointmentService {
     private AppointmentRepository appointmentRepository;
     private PatientRepository patientRepository;
     private DoctorRepository doctorRepository;
-    private TokenValidationService tokenValidationService;
+    private TokenService tokenValidationService;
     private ValidationService validationService;
 
-    public AppointmentService(AppointmentRepository appointmentRepository, PatientRepository patientRepository, DoctorRepository doctorRepository, ValidationService validationService, TokenValidationService tokenValidationService) {
+    public AppointmentService(AppointmentRepository appointmentRepository, PatientRepository patientRepository, DoctorRepository doctorRepository, ValidationService validationService, TokenService tokenValidationService) {
         this.appointmentRepository = appointmentRepository;
         this.patientRepository = patientRepository;
         this.doctorRepository = doctorRepository;

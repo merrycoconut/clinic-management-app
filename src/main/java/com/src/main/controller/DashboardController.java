@@ -5,13 +5,13 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-import com.src.main.service.TokenValidationService;
+import com.src.main.service.TokenService;
 
 @Controller
 public class DashboardController {
 
     @Autowired
-    private TokenValidationService tokenValidationService;
+    private TokenService tokenValidationService;
 
     @GetMapping("/admin/{token}")
     public String adminDashboard(@PathVariable String token) {
