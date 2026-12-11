@@ -82,6 +82,10 @@ public class Doctor {
         return phone;
     }
 
+    public List<String> getAvailableTimes() {
+        return availableTimes;
+    }
+
     public void setName(String name) {
         this.name = name;
     }
@@ -96,6 +100,10 @@ public class Doctor {
 
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public void setAvailableTimes(List<String> availableTimes) {
+        this.availableTimes = availableTimes;
     }
 
 }

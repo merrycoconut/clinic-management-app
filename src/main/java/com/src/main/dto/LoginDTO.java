@@ -5,11 +5,11 @@ public class LoginDTO {
     private String identifier; // email for Doctor/Patient, username for Admin
     private String password;
 
-    public String identifier() {
+    public String getIdentifier() {
         return identifier;
     }
 
-    public String password() {
+    public String getPassword() {
         return password;
     }
 
