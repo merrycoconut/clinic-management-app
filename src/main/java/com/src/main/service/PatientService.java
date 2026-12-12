@@ -17,9 +17,9 @@ import com.src.main.repository.PatientRepository;
 @Service
 public class PatientService {
 
-    private AppointmentRepository appointmentRepository;
-    private PatientRepository patientRepository;
-    private TokenService tokenService;
+    private final AppointmentRepository appointmentRepository;
+    private final PatientRepository patientRepository;
+    private final TokenService tokenService;
 
     public PatientService(AppointmentRepository appointmentRepository,
             PatientRepository patientRepository,

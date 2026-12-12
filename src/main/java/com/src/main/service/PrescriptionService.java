@@ -3,7 +3,6 @@ package com.src.main.service;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -14,8 +13,11 @@ import com.src.main.repository.PrescriptionRepository;
 @Service
 public class PrescriptionService {
 
-    @Autowired
-    private PrescriptionRepository prescriptionRepository;
+    private final PrescriptionRepository prescriptionRepository;
+
+    public PrescriptionService(PrescriptionRepository prescriptionRepository) {
+        this.prescriptionRepository = prescriptionRepository;
+    }
 
     public ResponseEntity<Map<String, String>> savePrescription(Prescription prescription) {
         if (prescription == null) {
