@@ -1,10 +1,9 @@
-// Todo: get doctor through token
 package com.src.main.service;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.Map;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
@@ -15,8 +14,6 @@ import com.src.main.model.Appointment;
 import com.src.main.repository.AppointmentRepository;
 import com.src.main.repository.DoctorRepository;
 import com.src.main.repository.PatientRepository;
-import com.src.main.service.TokenService;
-import com.src.main.service.ValidationService;
 
 @Service
 // Create a service class to handle operations related to appointments, 
@@ -26,14 +23,14 @@ public class AppointmentService {
     private AppointmentRepository appointmentRepository;
     private PatientRepository patientRepository;
     private DoctorRepository doctorRepository;
-    private TokenService tokenValidationService;
+    private TokenService tokenService;
     private ValidationService validationService;
 
-    public AppointmentService(AppointmentRepository appointmentRepository, PatientRepository patientRepository, DoctorRepository doctorRepository, ValidationService validationService, TokenService tokenValidationService) {
+    public AppointmentService(AppointmentRepository appointmentRepository, PatientRepository patientRepository, DoctorRepository doctorRepository, ValidationService validationService, TokenService tokenService) {
         this.appointmentRepository = appointmentRepository;
         this.patientRepository = patientRepository;
         this.doctorRepository = doctorRepository;
-        this.tokenValidationService = tokenValidationService;
+        this.tokenService = tokenService;
         this.validationService = validationService;
     }
 
@@ -76,9 +73,10 @@ public class AppointmentService {
 
     }
 
+    // For a patient to cancel the appointment
     public ResponseEntity<Map<String, String>> cancelAppointment(Long id, String token) {
-        Boolean tokenIsValid = tokenValidationService.validateToken(token);
-        if (!tokenIsValid) {
+        Boolean isValidToken = tokenService.validateToken(token, "patient");
+        if (!isValidToken) {
             return new ResponseEntity<>(Map.of("message", "Invalid token. "), HttpStatus.UNAUTHORIZED);
         }
 
@@ -92,20 +90,21 @@ public class AppointmentService {
 
     }
 
+    // For a doctor to retrieves the list of appointments on a particular date. 
     public ResponseEntity<Map<String, Object>> getAppointment(String pname, LocalDate date, String token) {
-        Boolean tokenIsValid = tokenValidationService.validateToken(token);
-        if (!tokenIsValid) {
+        Boolean isValidToken = tokenService.validateToken(token, "patient");
+        if (!isValidToken) {
             return new ResponseEntity<>(Map.of("message", "Invalid token. "), HttpStatus.UNAUTHORIZED);
         }
 
-        // Todo-1
-        Long id;
+        String identifier = tokenService.extractIdentifier(token);
+        Long doctorId = doctorRepository.findByEmail(identifier).getId();
 
         // Get start and end date time
         LocalDateTime start = date.atStartOfDay();
         LocalDateTime end = date.atTime(23, 59, 59);
 
-        List<Appointment> res = appointmentRepository.findByDoctorIdAndAppointmentTimeBetween(id, start, end);
+        List<Appointment> res = appointmentRepository.findByDoctorIdAndAppointmentTimeBetween(doctorId, start, end);
         if (res.isEmpty()) {
             return ResponseEntity.ok(Map.of("No appointment found. ", res));
         }
