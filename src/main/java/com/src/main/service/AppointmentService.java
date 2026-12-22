@@ -35,18 +35,13 @@ public class AppointmentService {
     }
 
     public ResponseEntity<Map<String, String>> bookAppointment(Appointment appointment) {
-        Long doctorId = appointment.getId();
-        if (!appointmentRepository.existsById(doctorId)) {
-            return new ResponseEntity<>(Map.of("message", "The appointment is already exist. "), HttpStatus.NOT_FOUND);
-        }
-
         Map<String, String> res = validationService.validateAppointment(appointment);
         if (res.get("status").equals("false")) {
             return new ResponseEntity<>(Map.of("message", res.get("message")), HttpStatus.BAD_REQUEST);
         }
         try {
             appointmentRepository.save(appointment);
-            return ResponseEntity.ok(Map.of("message", "Appointment book successfully."));
+            return new ResponseEntity<>(Map.of("message", "Appointment book successfully."), HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>(Map.of("message", "Appointment book failed. Please try again later. "), HttpStatus.INTERNAL_SERVER_ERROR);
         }
@@ -66,7 +61,7 @@ public class AppointmentService {
 
         try {
             appointmentRepository.save(appointment);
-            return ResponseEntity.ok(Map.of("message", "Appointment updated successfully. "));
+            return new ResponseEntity<>(Map.of("message", "Appointment updated successfully. "), HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>(Map.of("message", "Appointment update failed. Please try again later. "), HttpStatus.INTERNAL_SERVER_ERROR);
         }

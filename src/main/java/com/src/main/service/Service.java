@@ -2,6 +2,7 @@ package com.src.main.service;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -69,11 +70,47 @@ public class Service {
     }
 
     public Map<String, Object> filterDoctor(String name, String specialty, String time) {
-        if (name == null || name.isBlank() || specialty == null || specialty.isBlank() || time == null || time.isBlank()) {
-            return Map.of("message", "Please enter valid input.");
+        if (name == null || name.equalsIgnoreCase("null")) {
+            name = "";
+        }
+        if (specialty == null || specialty.equalsIgnoreCase("null")) {
+            specialty = "";
+        }
+        if (time == null || time.equalsIgnoreCase("null")) {
+            time = "";
         }
 
-        return doctorService.filterDoctorsByNameSpecilityandTime(name, specialty, time);
+        Map<String, Object> res = new HashMap<>();
+
+        if (!name.isBlank() && !specialty.isBlank() && !time.isBlank()) {
+            res = doctorService.filterDoctorsByNameSpecilityandTime(name, specialty, time);
+        }
+
+        if (!name.isBlank() && specialty.isBlank() && !time.isBlank()) {
+            res = doctorService.filterDoctorByNameAndTime(name, time);
+        }
+
+        if (!name.isBlank() && !specialty.isBlank() && time.isBlank()) {
+            res = doctorService.filterDoctorByNameAndSpecility(name, specialty);
+        }
+
+        if (name.isBlank() && !specialty.isBlank() && !time.isBlank()) {
+            res = doctorService.filterDoctorByTimeAndSpecility(specialty, time);
+        }
+
+        if (!name.isBlank() && specialty.isBlank() && time.isBlank()) {
+            res = doctorService.findDoctorByName(name);
+        }
+
+        if (name.isBlank() && !specialty.isBlank() && time.isBlank()) {
+            res = doctorService.filterDoctorBySpecility(specialty);
+        }
+
+        if (name.isBlank() && specialty.isBlank() && !time.isBlank()) {
+            res = doctorService.filterDoctorsByTime(time);
+        }
+
+        return res;
     }
 
     public int validateAppointment(Appointment appointment) {
