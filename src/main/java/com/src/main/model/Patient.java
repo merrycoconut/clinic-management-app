@@ -31,6 +31,7 @@ public class Patient{
     @Email
     private String email;
 
+    @NotNull
     @Pattern(regexp = "\\d{10}", message = "Phone number must be 10 digits")
     private String phone;
 

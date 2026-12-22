@@ -33,6 +33,11 @@ public class PatientService {
         if (patient == null) {
             return 0; // failure
         }
+
+        if (patientRepository.findByEmailOrPhone(patient.getEmail(), patient.getPhone()) != null) {
+            return -1; // Patient already exists. 
+        }
+
         try {
             patientRepository.save(patient);
             return 1; //success

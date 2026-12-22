@@ -10,7 +10,7 @@ import jakarta.validation.constraints.Size;
 public class Prescription {
 
     @Id
-    private Long id;
+    private String id;
 
     @NotNull
     private String patientName;
@@ -32,7 +32,7 @@ public class Prescription {
     public Prescription() {
     }
 
-    public Prescription(Long id, String patientName, Long apponitmentId, String medication, String dosage, String doctorNotes) {
+    public Prescription(String id, String patientName, Long apponitmentId, String medication, String dosage, String doctorNotes) {
         this.id = id;
         this.patientName = patientName;
         this.appointmentId = apponitmentId;
