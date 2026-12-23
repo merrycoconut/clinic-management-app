@@ -4,7 +4,7 @@
 import { closeModal, openModal } from "./components/modals.js";
 import { getDoctors, filterDoctors } from "./services/doctorServices.js";
 import { patientSignup, patientLogin } from "./services/patientServices.js";
-import { renderDoctorCards, renderErrorMsg, renderAfterEleErrorMsg } from "./render.js";
+import { renderDoctorCards, renderErrorMsg, renderAfterEleErrorMsg } from "./utils/render.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   loadDoctorCards();

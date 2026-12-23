@@ -1,6 +1,6 @@
 // TODO: click event listener to openModal
 
-import { tokenCheck } from "../util";
+import { tokenCheck } from "../utils/util.js";
 
 document.addEventListener("DOMContentLoaded", renderHeader);
 

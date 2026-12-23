@@ -1,5 +1,5 @@
-import { API_BASE_URL } from "../config/config.js";
-import { tokenCheck, parseJson } from "../util.js";
+import { API_BASE_URL } from "../utils/config.js";
+import { tokenCheck, parseJson } from "../utils/util.js";
 
 const PATIENT_API = API_BASE_URL + "/patient";
 

@@ -1,6 +1,6 @@
 import { getAllAppointments } from "./services/appointmentRecordService.js";
-import { createPatientRow } from "./components/patientRows.js";
-import { tokenCheck } from "./util.js";
+import { createPatientRow } from "./utils/patientRows.js";
+import { tokenCheck } from "./utils/util.js";
 
 let patientName = null;
 let selectedDate = getTodayDate();

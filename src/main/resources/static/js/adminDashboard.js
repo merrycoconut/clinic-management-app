@@ -6,8 +6,8 @@ import {
   filterDoctors,
   addDoctor,
 } from "./services/doctorServices.js";
-import { tokenCheck } from "./util.js";
-import { renderDoctorCards, renderErrorMsg } from "./render.js";
+import { tokenCheck } from "./utils/util.js";
+import { renderDoctorCards, renderErrorMsg } from "./utils/render.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   // Load Doctor Cards on Page Load

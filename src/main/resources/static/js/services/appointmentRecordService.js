@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "../config/config.js";
+import { API_BASE_URL } from "../utils/config.js";
 
 const APPO_API = API_BASE_URL + "/appointments";
 

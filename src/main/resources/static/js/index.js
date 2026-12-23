@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "../config/config.js";
+import { API_BASE_URL } from "./utils/config.js";
 import { parseJson } from "./utils/util.js";
 
 const ADMIN_API = API_BASE_URL + "/admin/login";

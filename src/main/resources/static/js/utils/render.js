@@ -1,4 +1,4 @@
-import { createDoctorCard } from "../components/doctorCard";
+import { createDoctorCard } from "../components/doctorCard.js";
 
 export function renderDoctorCards(data) {
   // Clears existing content.
@@ -24,7 +24,7 @@ export function renderErrorMsg(msg) {
   contentDiv.innerHTML = `<p>${msg}</p>`;
 }
 
-function renderAfterEleErrorMsg(ele, msg) {
+export function renderAfterEleErrorMsg(ele, msg) {
   const ele = document.getElementById(ele);
   const p = document.createElement("p");
   p.textContent = msg;

@@ -2,7 +2,8 @@
 // TODO-2: use input to render modal
 import { getPatientData } from "../services/patientServices.js";
 import { deleteDoctor } from "../services/doctorServices.js";
-import { renderAfterEleErrorMsg } from "../render.js";
+import { renderAfterEleErrorMsg } from "../utils/render.js";
+import { openModal } from "./modals.js";
 
 export function createDoctorCard(doctor) {
   const cardDiv = document.createElement("div");
