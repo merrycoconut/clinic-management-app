@@ -70,17 +70,21 @@ public class Service {
     }
 
     public Map<String, Object> filterDoctor(String name, String specialty, String time) {
-        if (name == null || name.equalsIgnoreCase("null")) {
+        if (name == null) {
             name = "";
         }
-        if (specialty == null || specialty.equalsIgnoreCase("null")) {
+        if (specialty == null) {
             specialty = "";
         }
-        if (time == null || time.equalsIgnoreCase("null")) {
+        if (time == null) {
             time = "";
         }
 
         Map<String, Object> res = new HashMap<>();
+
+        if (name.isBlank() && specialty.isBlank() && time.isBlank()) {
+            res = Map.of("res", doctorService.getDoctors());
+        }
 
         if (!name.isBlank() && !specialty.isBlank() && !time.isBlank()) {
             res = doctorService.filterDoctorsByNameSpecilityandTime(name, specialty, time);

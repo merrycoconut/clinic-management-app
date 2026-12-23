@@ -3,18 +3,22 @@ package com.src.main.controller;
 import java.util.Map;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.src.main.dto.LoginDTO;
 import com.src.main.model.Patient;
 import com.src.main.service.PatientService;
 import com.src.main.service.Service;
+import com.src.main.util.TokenUtils;
 
 @RestController
 @RequestMapping("/patient")
@@ -22,23 +26,32 @@ public class PatientController {
 
     private final PatientService patientService;
     private final Service service;
+    private final TokenUtils tokenUtils;
 
-    public PatientController(PatientService patientService, Service service) {
+    public PatientController(PatientService patientService, Service service, TokenUtils tokenUtils) {
         this.patientService = patientService;
         this.service = service;
+        this.tokenUtils = tokenUtils;
     }
 
-    @GetMapping("/{token}")
-    public ResponseEntity<Map<String, Object>> getPatientDetails(@PathVariable("token") String token) {
-        if (service.validateToken(token, "patient").getStatusCode() != HttpStatus.OK) {
-            return new ResponseEntity<>(Map.of("message", "Invalid token. "), HttpStatus.UNAUTHORIZED);
+    @GetMapping("/getdata")
+    public ResponseEntity<Map<String, Object>> getPatientDetails(
+            @RequestHeader(value = "Authorization", required = false) String authHeader
+    ) {
+
+        String token = tokenUtils.extractToken(authHeader);
+        HttpStatusCode tokenValidationCode = service.validateToken(token, "patient").getStatusCode();
+        if (tokenValidationCode != HttpStatus.OK) {
+            return new ResponseEntity<>(Map.of("message", "Invalid token. "), tokenValidationCode);
         }
 
         return patientService.getPatientDetails(token);
     }
 
-    @PostMapping()
-    public ResponseEntity<Map<String, String>> createNewPatient(@RequestBody Patient patient) {
+    @PostMapping("/signup")
+    public ResponseEntity<Map<String, String>> createNewPatient(
+            @RequestBody Patient patient
+    ) {
         return switch (patientService.createPatient(patient)) {
             case 1 ->
                 new ResponseEntity<>(Map.of("message", "Signup successfully. "), HttpStatus.CREATED);
@@ -51,23 +64,38 @@ public class PatientController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<Map<String, String>> patientLogin(@RequestBody LoginDTO login) {
+    public ResponseEntity<Map<String, String>> patientLogin(
+            @RequestBody LoginDTO login
+    ) {
         return service.validatePatientLogin(login);
     }
 
-    @GetMapping("/{id}/{token}")
-    public ResponseEntity<Map<String, Object>> getPatientAppointments(@PathVariable("id") Long id, @PathVariable("token") String token) {
-        if (service.validateToken(token, "patient").getStatusCode() != HttpStatus.OK) {
-            return new ResponseEntity<>(Map.of("message", "Invalid token. "), HttpStatus.UNAUTHORIZED);
+    @GetMapping("/{id}/appointments")
+    public ResponseEntity<Map<String, Object>> getPatientAppointments(
+            @PathVariable("id") Long id,
+            @RequestHeader(value = "Authorization", required = false) String authHeader
+    ) {
+
+        String token = tokenUtils.extractToken(authHeader);
+        HttpStatusCode tokenValidationCode = service.validateToken(token, "patient").getStatusCode();
+        if (tokenValidationCode != HttpStatus.OK) {
+            return new ResponseEntity<>(Map.of("message", "Invalid token. "), tokenValidationCode);
         }
 
         return patientService.getPatientAppointment(id, token);
     }
 
-    @GetMapping("/filter/{condition}/{name}/{token}")
-    public ResponseEntity<Map<String, Object>> filterPatientAppointments(@PathVariable("condition") String condition, @PathVariable("name") String name, @PathVariable("token") String token) {
-        if (service.validateToken(token, "patient").getStatusCode() != HttpStatus.OK) {
-            return new ResponseEntity<>(Map.of("message", "Invalid token. "), HttpStatus.UNAUTHORIZED);
+    @GetMapping("/filter")
+    public ResponseEntity<Map<String, Object>> filterPatientAppointments(
+            @RequestParam(value = "condition", required = false) String condition,
+            @RequestParam(value = "name", required = false) String name,
+            @RequestHeader(value = "Authorization", required = false) String authHeader
+    ) {
+
+        String token = tokenUtils.extractToken(authHeader);
+        HttpStatusCode tokenValidationCode = service.validateToken(token, "patient").getStatusCode();
+        if (tokenValidationCode != HttpStatus.OK) {
+            return new ResponseEntity<>(Map.of("message", "Invalid token. "), tokenValidationCode);
         }
 
         return service.filterPatient(condition, name, token);

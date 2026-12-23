@@ -87,21 +87,19 @@ export async function getPatientData(token) {
     if (!response.ok) {
       return {
         success: false,
-        data: null,
         message: body.message || "Failed to get patient. ",
       };
     }
 
     return {
       success: true,
-      data: body,
+      data: body.res,
       message: body.message || "Get patient data successfully",
     };
   } catch (error) {
     console.error(error);
     return {
       success: false,
-      data: null,
       message:
         `${error.name}: ${error.message}` ||
         "Something went wrong. Please try again in a few moments. ",
@@ -135,21 +133,19 @@ export async function getPatientAppointments(id, token, user) {
     if (!response.ok) {
       return {
         success: false,
-        data: null,
         message: body.message || "Failed to get patient appointments. ",
       };
     }
 
     return {
       success: true,
-      data: body,
+      data: body.res,
       message: body.message || "Get patient appointment successfully. ",
     };
   } catch (error) {
     console.error(error);
     return {
       success: false,
-      data: null,
       message:
         `${error.name}: ${error.message}` ||
         "Something went wrong. Please try again in a few moments. ",
@@ -159,7 +155,7 @@ export async function getPatientAppointments(id, token, user) {
 
 export async function filterAppointments(condition, name, token) {
   try {
-    const url = new URL(PATIENT_API);
+    const url = new URL(`${PATIENT_API}/filter`);
 
     if (condition) {
       url.searchParams.set("condition", condition);
@@ -179,21 +175,19 @@ export async function filterAppointments(condition, name, token) {
     if (!response.ok) {
       return {
         success: false,
-        data: [],
         message: body.message || "Failed to filter appointments. ",
       };
     }
 
     return {
       success: true,
-      data: body,
+      data: body.res,
       message: body.message || "Filter appointment successfully. ",
     };
   } catch (error) {
     console.error(error);
     return {
       success: false,
-      data: [],
       message:
         `${error.name}: ${error.message}` ||
         "Something went wrong. Please try again in a few moments. ",

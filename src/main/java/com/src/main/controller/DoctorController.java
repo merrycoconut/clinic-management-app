@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.Map;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,13 +12,16 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.src.main.dto.LoginDTO;
 import com.src.main.model.Doctor;
 import com.src.main.service.DoctorService;
 import com.src.main.service.Service;
+import com.src.main.util.TokenUtils;
 
 @RestController
 @RequestMapping("${api.path}" + "doctor")
@@ -25,16 +29,24 @@ public class DoctorController {
 
     public final DoctorService doctorService;
     public final Service service;
+    public final TokenUtils tokenUtils;
 
-    public DoctorController(DoctorService doctorService, Service service) {
+    public DoctorController(DoctorService doctorService, Service service, TokenUtils tokenUtils) {
         this.doctorService = doctorService;
         this.service = service;
+        this.tokenUtils = tokenUtils;
     }
 
-    @GetMapping("/availability/{user}/{doctorId}/{date}/{token}")
-    public ResponseEntity<Map<String, Object>> getDoctorAvailability(@PathVariable("user") String user, @PathVariable("doctorId") Long doctorId, @PathVariable("date") LocalDate date, @PathVariable("token") String token) {
-        if (service.validateToken(token, user).getStatusCode() != HttpStatus.OK) {
-            return new ResponseEntity<>(Map.of("message", "Invalid token. "), HttpStatus.BAD_REQUEST);
+    @GetMapping("/availability/{user}/{doctorId}/{date}")
+    public ResponseEntity<Map<String, Object>> getDoctorAvailability(
+            @PathVariable("user") String user,
+            @PathVariable("doctorId") Long doctorId,
+            @PathVariable("date") LocalDate date,
+            @RequestHeader(value = "Authorization", required = false) String authHeader) {
+
+        HttpStatusCode tokenValidationCode = service.validateToken(tokenUtils.extractToken(authHeader), user).getStatusCode();
+        if (tokenValidationCode != HttpStatus.OK) {
+            return new ResponseEntity<>(Map.of("message", "Invalid token. "), tokenValidationCode);
         }
 
         return new ResponseEntity<>(Map.of("res", doctorService.getDoctorAvailability(doctorId, date)), HttpStatus.OK);
@@ -45,10 +57,12 @@ public class DoctorController {
         return new ResponseEntity<>(Map.of("res", doctorService.getDoctors()), HttpStatus.OK);
     }
 
-    @PostMapping("/{token}")
-    public ResponseEntity<Map<String, String>> addNewDoctor(@PathVariable("token") String token, @RequestBody Doctor doctor) {
-        ResponseEntity<Map<String, String>> tokenValidation = service.validateToken(token, "admin");
+    @PostMapping
+    public ResponseEntity<Map<String, String>> addNewDoctor(
+            @RequestHeader(value = "Authorization", required = false) String authHeader,
+            @RequestBody Doctor doctor) {
 
+        ResponseEntity<Map<String, String>> tokenValidation = service.validateToken(tokenUtils.extractToken(authHeader), "admin");
         if (tokenValidation.getStatusCode() != HttpStatus.OK) {
             return tokenValidation;
         }
@@ -68,10 +82,12 @@ public class DoctorController {
         return doctorService.validateDoctor(login);
     }
 
-    @PutMapping("/{token}")
-    public ResponseEntity<Map<String, String>> updateDoctorDetails(@PathVariable("token") String token, @RequestBody Doctor doctor) {
-        ResponseEntity<Map<String, String>> tokenValidation = service.validateToken(token, "admin");
+    @PutMapping
+    public ResponseEntity<Map<String, String>> updateDoctorDetails(
+            @RequestHeader(value = "Authorization", required = false) String authHeader,
+            @RequestBody Doctor doctor) {
 
+        ResponseEntity<Map<String, String>> tokenValidation = service.validateToken(tokenUtils.extractToken(authHeader), "admin");
         if (tokenValidation.getStatusCode() != HttpStatus.OK) {
             return tokenValidation;
         }
@@ -87,10 +103,12 @@ public class DoctorController {
 
     }
 
-    @DeleteMapping("/{id}/{token}")
-    public ResponseEntity<Map<String, String>> deleteDoctor(@PathVariable("id") Long id, @PathVariable("token") String token) {
-        ResponseEntity<Map<String, String>> tokenValidation = service.validateToken(token, "admin");
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Map<String, String>> deleteDoctor(
+            @PathVariable("id") Long id,
+            @RequestHeader(value = "Authorization", required = false) String authHeader) {
 
+        ResponseEntity<Map<String, String>> tokenValidation = service.validateToken(tokenUtils.extractToken(authHeader), "admin");
         if (tokenValidation.getStatusCode() != HttpStatus.OK) {
             return tokenValidation;
         }
@@ -105,8 +123,11 @@ public class DoctorController {
         };
     }
 
-    @GetMapping("/filter/{name}/{time}/{specialty}")
-    public ResponseEntity<Map<String, Object>> filterDoctors(@PathVariable("name") String name, @PathVariable("time") String time, @PathVariable("specialty") String specialty) {
+    @GetMapping("/filter")
+    public ResponseEntity<Map<String, Object>> filterDoctors(
+            @RequestParam(value = "name", required = false) String name,
+            @RequestParam(value = "time", required = false) String time,
+            @RequestParam(value = "specialty", required = false) String specialty) {
         Map<String, Object> res = service.filterDoctor(name, specialty, time);
 
         if (!res.containsKey("res")) {
@@ -115,4 +136,5 @@ public class DoctorController {
 
         return new ResponseEntity<>(res, HttpStatus.OK);
     }
+
 }

@@ -1,5 +1,3 @@
-// TODO-2: Verify endpoint paths & response shapes against Spring controller
-
 import { API_BASE_URL } from "../config/config.js";
 import { tokenCheck, parseJson } from "../util.js";
 
@@ -8,7 +6,7 @@ const DOCTOR_API = API_BASE_URL + "/doctor";
 export async function getDoctors() {
   // Sends a GET request to the doctor endpoint.
   try {
-    const getDoctorsAPI = DOCTOR_API + "/getdoctors";
+    const getDoctorsAPI = DOCTOR_API;
 
     const response = await fetch(getDoctorsAPI, {
       method: "GET",
@@ -26,7 +24,7 @@ export async function getDoctors() {
 
     return {
       success: true,
-      data: body,
+      data: body.res,
       message: body.message || "Get doctor successfully. ",
     };
   } catch (error) {
@@ -69,7 +67,6 @@ export async function deleteDoctor(id, token) {
 
     return {
       success: true,
-      data: body,
       message: body.message || "Deleted doctor successfully.",
     };
   } catch (error) {
@@ -91,7 +88,7 @@ export async function addDoctor(doctor, token) {
   }
 
   try {
-    const addDoctorAPI = `${DOCTOR_API}/addnewdoctor`;
+    const addDoctorAPI = DOCTOR_API;
     const response = await fetch(addDoctorAPI, {
       method: "POST",
       headers: {
@@ -113,7 +110,6 @@ export async function addDoctor(doctor, token) {
 
     return {
       success: true,
-      data: body,
       message: body.message || "Add doctor successfully. ",
     };
   } catch (error) {
@@ -160,7 +156,7 @@ export async function filterDoctors(name, time, specialty) {
 
     return {
       success: true,
-      data: body,
+      data: body.res,
       message: body.message || "Filter doctors successfully. ",
     };
   } catch (error) {

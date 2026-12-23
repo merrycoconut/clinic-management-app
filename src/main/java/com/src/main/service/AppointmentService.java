@@ -87,11 +87,6 @@ public class AppointmentService {
 
     // For a doctor to retrieves the list of appointments on a particular date. 
     public ResponseEntity<Map<String, Object>> getAppointment(String pname, LocalDate date, String token) {
-        Boolean isValidToken = tokenService.validateToken(token, "patient");
-        if (!isValidToken) {
-            return new ResponseEntity<>(Map.of("message", "Invalid token. "), HttpStatus.UNAUTHORIZED);
-        }
-
         String identifier = tokenService.extractIdentifier(token);
         Long doctorId = doctorRepository.findByEmail(identifier).getId();
 
@@ -99,12 +94,11 @@ public class AppointmentService {
         LocalDateTime start = date.atStartOfDay();
         LocalDateTime end = date.atTime(23, 59, 59);
 
-        List<Appointment> res = appointmentRepository.findByDoctorIdAndAppointmentTimeBetween(doctorId, start, end);
-        if (res.isEmpty()) {
-            return ResponseEntity.ok(Map.of("No appointment found. ", res));
-        }
+        List<Appointment> res = pname == null || pname.isBlank()
+                ? appointmentRepository.findByDoctorIdAndAppointmentTimeBetween(doctorId, start, end)
+                : appointmentRepository.findByDoctorIdAndPatient_NameContainingIgnoreCaseAndAppointmentTimeBetween(doctorId, pname, start, end);
 
-        return ResponseEntity.ok(Map.of("appointment", res));
+        return ResponseEntity.ok(Map.of("res", res));
 
     }
 }
