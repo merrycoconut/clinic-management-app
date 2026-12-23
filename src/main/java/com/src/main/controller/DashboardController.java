@@ -1,22 +1,29 @@
 package com.src.main.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestHeader;
 
 import com.src.main.service.TokenService;
+import com.src.main.util.TokenUtils;
 
 @Controller
 public class DashboardController {
 
-    @Autowired
-    private TokenService tokenValidationService;
+    private final TokenService tokenService;
+    private final TokenUtils tokenUtils;
 
-    @GetMapping("/admin/{token}")
-    public String adminDashboard(@PathVariable String token) {
+    public DashboardController(TokenService tokenService, TokenUtils tokenUtils) {
+        this.tokenService = tokenService;
+        this.tokenUtils = tokenUtils;
+    }
 
-        if (!tokenValidationService.validateToken(token, "admin")) {
+    @GetMapping("/admin")
+    public String adminDashboard(
+            @RequestHeader(value = "Authorization", required = false) String authHeader
+    ) {
+
+        if (!tokenService.validateToken(tokenService.extractIdentifier(authHeader), "admin")) {
             return "redirect:/"; // redirect to homepage
         }
 
@@ -24,9 +31,12 @@ public class DashboardController {
 
     }
 
-    @GetMapping("/doctor/{token}")
-    public String doctorDashboard(@PathVariable String token) {
-        if (!tokenValidationService.validateToken(token, "doctor")) {
+    @GetMapping("/doctor")
+
+    public String doctorDashboard(
+            @RequestHeader(value = "Authorization", required = false) String authHeader
+    ) {
+        if (!tokenService.validateToken(tokenUtils.extractToken(authHeader), "doctor")) {
             return "redirect:/"; // redirect to homepage
         }
 
