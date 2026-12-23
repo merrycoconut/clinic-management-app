@@ -20,6 +20,8 @@ import com.src.main.service.PatientService;
 import com.src.main.service.Service;
 import com.src.main.util.TokenUtils;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/patient")
 public class PatientController {
@@ -50,7 +52,7 @@ public class PatientController {
 
     @PostMapping("/signup")
     public ResponseEntity<Map<String, String>> createNewPatient(
-            @RequestBody Patient patient
+            @Valid @RequestBody Patient patient
     ) {
         return switch (patientService.createPatient(patient)) {
             case 1 ->

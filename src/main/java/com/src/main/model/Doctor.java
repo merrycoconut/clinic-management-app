@@ -27,22 +27,22 @@ public class Doctor {
     private Long id;
 
     @NotNull(message = "Name cannot be null")
-    @Size(min = 2, max = 35)
+    @Size(min = 2, max = 35, message = "Name must be between 2 and 35 characters")
     private String name;
 
-    @Size(min = 6)
+    @Size(min = 6, message = "Password must be at least 6 characters")
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
 
-    @NotNull
-    @Email
+    @NotNull(message = "Email cannot be null")
+    @Email(message = "Email must be a valid email address")
     private String email;
 
     @Pattern(regexp = "\\d{10}", message = "Phone number must be 10 digits")
     private String phone;
 
-    @NotNull
-    @Size(min = 3, max = 50)
+    @NotNull(message = "Specialty cannot be null")
+    @Size(min = 3, max = 50, message = "Specialty must be between 3 and 50 characters")
     private String specialty;
 
     @ElementCollection

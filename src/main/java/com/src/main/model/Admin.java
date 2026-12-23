@@ -19,10 +19,10 @@ public class Admin {
     private Long id;
 
     @NotNull(message = "Username cannot be null")
-    @Size(min = 2, max = 35)
+    @Size(min = 2, max = 35, message = "Username must be between 2 and 35 characters")
     private String username;
 
-    @NotNull
+    @NotNull(message = "Password cannot be null")
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
 

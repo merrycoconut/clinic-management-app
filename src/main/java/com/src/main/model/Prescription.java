@@ -12,21 +12,21 @@ public class Prescription {
     @Id
     private String id;
 
-    @NotNull
+    @NotNull(message = "Patient name cannot be null")
     private String patientName;
 
-    @NotNull
+    @NotNull(message = "Appointment id cannot be null")
     private Long appointmentId;
 
-    @NotNull
-    @Size(min = 3, max = 100)
+    @NotNull(message = "Medication cannot be null")
+    @Size(min = 3, max = 100, message = "Medication must be between 3 and 100 characters")
     private String medication;
 
-    @NotNull
-    @Size(min = 3, max = 20)
+    @NotNull(message = "Dosage cannot be null")
+    @Size(min = 3, max = 20, message = "Dosage must be between 3 and 20 characters")
     private String dosage;
 
-    @Size(max = 200)
+    @Size(max = 200, message = "Doctor notes must be at most 200 characters")
     private String doctorNotes;
 
     public Prescription() {

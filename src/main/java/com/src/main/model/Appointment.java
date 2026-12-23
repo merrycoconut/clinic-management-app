@@ -20,11 +20,11 @@ public class Appointment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotNull
+    @NotNull(message = "Doctor cannot be null")
     @ManyToOne
     private Doctor doctor;
 
-    @NotNull
+    @NotNull(message = "Patient cannot be null")
     @ManyToOne
     private Patient patient;
 

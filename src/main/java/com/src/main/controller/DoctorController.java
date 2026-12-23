@@ -23,6 +23,8 @@ import com.src.main.service.DoctorService;
 import com.src.main.service.Service;
 import com.src.main.util.TokenUtils;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("${api.path}" + "doctor")
 public class DoctorController {
@@ -60,7 +62,7 @@ public class DoctorController {
     @PostMapping
     public ResponseEntity<Map<String, String>> addNewDoctor(
             @RequestHeader(value = "Authorization", required = false) String authHeader,
-            @RequestBody Doctor doctor) {
+            @Valid @RequestBody Doctor doctor) {
 
         ResponseEntity<Map<String, String>> tokenValidation = service.validateToken(tokenUtils.extractToken(authHeader), "admin");
         if (tokenValidation.getStatusCode() != HttpStatus.OK) {
@@ -85,7 +87,7 @@ public class DoctorController {
     @PutMapping
     public ResponseEntity<Map<String, String>> updateDoctorDetails(
             @RequestHeader(value = "Authorization", required = false) String authHeader,
-            @RequestBody Doctor doctor) {
+            @Valid @RequestBody Doctor doctor) {
 
         ResponseEntity<Map<String, String>> tokenValidation = service.validateToken(tokenUtils.extractToken(authHeader), "admin");
         if (tokenValidation.getStatusCode() != HttpStatus.OK) {

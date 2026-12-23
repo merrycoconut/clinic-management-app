@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.src.main.model.Admin;
 import com.src.main.service.Service;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("${api.path}" + "admin")
 public class AdminController {
@@ -20,7 +22,7 @@ public class AdminController {
     private  Service service;
 
     @PostMapping
-    public ResponseEntity<Map<String, String>> adminLogin(@RequestBody Admin admin) {
+    public ResponseEntity<Map<String, String>> adminLogin(@Valid @RequestBody Admin admin) {
         return service.validateAdmin(admin);
     }
 }

@@ -22,6 +22,8 @@ import com.src.main.service.AppointmentService;
 import com.src.main.service.Service;
 import com.src.main.util.TokenUtils;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/appointments")
 public class AppointmentController {
@@ -54,7 +56,7 @@ public class AppointmentController {
     @PostMapping
     public ResponseEntity<Map<String, String>> bookAppointment(
             @RequestHeader(value = "Authorization", required = false) String authHeader,
-            @RequestBody Appointment appointment) {
+            @Valid @RequestBody Appointment appointment) {
 
         ResponseEntity<Map<String, String>> tokenValidation = service.validateToken(tokenUtils.extractToken(authHeader), "patient");
         if (tokenValidation.getStatusCode() != HttpStatus.OK) {
@@ -75,7 +77,7 @@ public class AppointmentController {
     @PutMapping
     public ResponseEntity<Map<String, String>> updateAppointment(
             @RequestHeader(value = "Authorization", required = false) String authHeader,
-            @RequestBody Appointment appointment) {
+            @Valid @RequestBody Appointment appointment) {
 
         ResponseEntity<Map<String, String>> tokenValidation = service.validateToken(tokenUtils.extractToken(authHeader), "patient");
 

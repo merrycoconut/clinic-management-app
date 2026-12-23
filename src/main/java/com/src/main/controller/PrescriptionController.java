@@ -18,6 +18,8 @@ import com.src.main.service.PrescriptionService;
 import com.src.main.service.Service;
 import com.src.main.util.TokenUtils;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("${api.path}" + "prescription")
 public class PrescriptionController {
@@ -35,7 +37,7 @@ public class PrescriptionController {
     @PostMapping
     public ResponseEntity<Map<String, String>> savePrescription(
             @RequestHeader(value = "Authorization", required = false) String authHeader,
-            @RequestBody Prescription prescription
+            @Valid @RequestBody Prescription prescription
     ) {
         ResponseEntity<Map<String, String>> tokenValidation = service.validateToken(tokenUtils.extractToken(authHeader), "doctor");
 
