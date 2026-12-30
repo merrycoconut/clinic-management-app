@@ -74,15 +74,16 @@ async function filterDoctorsOnChange() {
 async function signupPatient(event) {
   // Prevent the browser's default form submission
   event.preventDefault();
+  const btn = event.currentTarget;
 
   const form = document.getElementById("form");
-  const formData = new FormData(form);
+  const formData = Object.fromEntries(new FormData(form));
 
   try {
     const response = await patientSignup(formData);
 
     if (!response.success) {
-      renderAfterEleErrorMsg("patientSignUpBtn", "Failed sign up patient. ");
+      renderAfterEleErrorMsg(btn, "Failed sign up patient. ");
       return;
     }
 
@@ -93,7 +94,7 @@ async function signupPatient(event) {
   } catch (error) {
     console.error(error);
     renderAfterEleErrorMsg(
-      "patientSignUpBtn",
+      btn,
       "Something went wrong. Please try again in a few moments.",
     );
   }
@@ -101,6 +102,7 @@ async function signupPatient(event) {
 
 async function loginPatient(event) {
   event.preventDefault();
+  const btn = event.currentTarget;
 
   const form = document.getElementById("form");
   const formData = Object.fromEntries(new FormData(form));
@@ -109,7 +111,7 @@ async function loginPatient(event) {
     const response = await patientLogin(formData);
 
     if (!response.success) {
-      renderAfterEleErrorMsg("patientLoginBtn", "Failed login patient. ");
+      renderAfterEleErrorMsg(btn, "Failed login patient. ");
       return;
     }
 
@@ -119,7 +121,7 @@ async function loginPatient(event) {
   } catch (error) {
     console.error(error);
     renderAfterEleErrorMsg(
-      "patientLoginBtn",
+      btn,
       "Something went wrong. Please try again in a few moments.",
     );
   }

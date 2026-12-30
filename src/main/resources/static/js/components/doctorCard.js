@@ -54,11 +54,14 @@ export function createDoctorCard(doctor) {
     });
   }
 
-  actionsDiv.appendChild(btn);
-  card.appendChild(infoDiv);
-  card.appendChild(actionsDiv);
+  // No button when the role is missing or has no action
+  if (btn) {
+    actionsDiv.appendChild(btn);
+  }
+  cardDiv.appendChild(contentDiv);
+  cardDiv.appendChild(actionsDiv);
 
-  return card;
+  return cardDiv;
 }
 
 function createDeleteBtn(doctor) {

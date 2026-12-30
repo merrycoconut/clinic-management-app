@@ -24,8 +24,12 @@ export function renderErrorMsg(msg) {
   contentDiv.innerHTML = `<p>${msg}</p>`;
 }
 
+// target: an element, or the id of one
 export function renderAfterEleErrorMsg(ele, msg) {
-  const ele = document.getElementById(ele);
+  if (!ele) {
+    return;
+  }
+
   const p = document.createElement("p");
   p.textContent = msg;
   ele.after(p);

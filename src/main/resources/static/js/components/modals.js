@@ -8,38 +8,40 @@ export function openModal(type, onSubmit) {
   if (type === "signUpPatient") {
     modalContent = `
         <h3>Patient Sign Up</h3>
-        <section class="input-section">
-            <label for="name"> Name</label>
-            <input id="name" type="text" />
-        </section>
-        <section class="input-section">
-            <label for="email"> Email</label>
-            <input id="email" type="email" />
-        </section>
-        <section class="input-section">
-            <label for="password"> Password</label>
-            <input id="password" type="password" />
-        </section>
-        <section class="input-section">
-            <label for="mobile"> Mobile number</label>
-            <input id="mobile" type="tel" />
-        </section>
-        <section class="input-section">
-            <label for="address"> Address</label>
-            <input id="address" type="text" />
-        </section>
-        <div class="btns">
-            <button
-                id="patientSignUpBtn"
-                class="btn modal-btn"
-                type="submit"
-            >
-                Sign up
-            </button>
-            <button class="btn modal-btn close-modal-btn" id="closeModal">
-                Cancel
-            </button>
-        </div>`;
+        <form id="form">
+            <section class="input-section">
+                <label for="name"> Name</label>
+                <input id="name" name="name" type="text" />
+            </section>
+            <section class="input-section">
+                <label for="email"> Email</label>
+                <input id="email" name="email" type="email" />
+            </section>
+            <section class="input-section">
+                <label for="password"> Password</label>
+                <input id="password" name="password" type="password" />
+            </section>
+            <section class="input-section">
+                <label for="mobile"> Mobile number</label>
+                <input id="mobile" name="phone" type="tel" />
+            </section>
+            <section class="input-section">
+                <label for="address"> Address</label>
+                <input id="address" name="address" type="text" />
+            </section>
+            <div class="btns">
+                <button
+                    id="patientSignUpBtn"
+                    class="btn modal-btn"
+                    type="submit"
+                >
+                    Sign up
+                </button>
+                <button class="btn modal-btn close-modal-btn" id="closeModal" type="button">
+                    Cancel
+                </button>
+            </div>
+        </form>`;
   }
 
   // 'adminLogin' → inputs for username and password + a Login button.
@@ -76,7 +78,7 @@ export function openModal(type, onSubmit) {
         </section>
         <div class="btns">
             <button id="doctorLoginBtn" class="btn modal-btn" type="submit">Login</button>
-            <button class="btn modal-btn close-modal-btn" id="closeModal">
+            <button class="btn modal-btn close-modal-btn" id="closeModal" type="button">
                 Cancel
             </button>
         </div>`;
@@ -86,20 +88,22 @@ export function openModal(type, onSubmit) {
   if (type === "patientLogin") {
     modalContent = `
         <h3>Patient Login</h3>
-        <section class="input-section">
-            <label for="email"> Email</label>
-            <input id="email" type="email" />
-        </section>
-        <section class="input-section">
-            <label for="password"> Password</label>
-            <input id="password" type="password" />
-        </section>
-        <div class="btns">
-            <button id="patientLoginBtn" class="btn modal-btn" type="submit">Login</button>
-            <button class="btn modal-btn close-modal-btn" id="closeModal">
-                Cancel
-            </button>
-        </div>`;
+        <form id="form">
+            <section class="input-section">
+                <label for="email"> Email</label>
+                <input id="email" name="identifier" type="email" />
+            </section>
+            <section class="input-section">
+                <label for="password"> Password</label>
+                <input id="password" name="password" type="password" />
+            </section>
+            <div class="btns">
+                <button id="patientLoginBtn" class="btn modal-btn" type="submit">Login</button>
+                <button class="btn modal-btn close-modal-btn" id="closeModal" type="button">
+                    Cancel
+                </button>
+            </div>
+        </form>`;
   }
 
   // 'addDoctor' → inputs for doctor details + a submit button.
@@ -202,6 +206,12 @@ export function openModal(type, onSubmit) {
   const modalBody = document.getElementById("modal-body");
   modalBody.innerHTML = modalContent;
   document.getElementById("modal").style.display = "flex"; // show modal
+
+  // The submit button's click handler sends the data, so stop the browser from
+  // submitting the form itself and reloading the page
+  modalBody
+    .querySelector("form")
+    ?.addEventListener("submit", (e) => e.preventDefault());
 
   // Search inside the modal, because the header has buttons with the same ids
   if (onSubmit) {

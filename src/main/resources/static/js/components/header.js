@@ -81,7 +81,7 @@ function renderHeader() {
       </div>`;
   }
 
-  const headerDiv = document.getElementById(header);
+  const headerDiv = document.getElementById("header");
   headerDiv.innerHTML = headerContent;
 
   document.getElementById("logoutBtn")?.addEventListener("click", (e) => {
