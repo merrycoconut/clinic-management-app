@@ -24,7 +24,7 @@ function renderHeader() {
 
   let headerContent = `
     <div class="header-title-div">
-      <img width="50" src="./assets/images/icon.png" />
+      <img width="50" src="/image/icon.png" />
       <p class="header-title">Hospital CMS</p>
     </div>`;
 

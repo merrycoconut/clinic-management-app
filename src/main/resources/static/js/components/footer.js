@@ -7,7 +7,7 @@ function renderFooter() {
         <footer>
             <nav class="footer-nav">
                 <ul class="footer-col icon-col">
-                <img src="./assets/images/icon.png" height="70" />
+                <img src="/image/icon.png" height="70" />
                 </ul>
                 <ul class="footer-col">
                 <li class="footer-col-title">Company</li>
