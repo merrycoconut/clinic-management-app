@@ -1,4 +1,5 @@
-// TODO: click event listener to openModal
+// addDocBtn, patientLoginBtn and patientSignUpBtn get their click listeners in
+// adminDashboard.js and patientDashboard.js.
 
 import { tokenCheck } from "../utils/util.js";
 
@@ -35,11 +36,10 @@ function renderHeader() {
         <button
           id="addDocBtn"
           class="header-action"
-          onclick="openModal('addDoctor')"
         >
           Add Doctor
         </button>
-        <a class="header-action" href="#" onclick="logout()">Logout</a>
+        <a class="header-action" id="logoutBtn" href="#">Logout</a>
       </div>`;
   }
 
@@ -48,7 +48,7 @@ function renderHeader() {
     headerContent += `
       <div class="header-action-div">
         <a class="header-action" href="/home">Home</a>  
-        <a class="header-action" href="#" onclick="logout()">Logout</a>
+        <a class="header-action" id="logoutBtn" href="#">Logout</a>
       </div>`;
   }
 
@@ -59,14 +59,12 @@ function renderHeader() {
         <button
           id="patientLoginBtn"
           class="header-action"
-          onclick="openModal('patientLogin')"
         >
           Login
         </button>
         <button
           id="patientSignUpBtn"
           class="header-action"
-          onclick="openModal('signUpPatient')"
         >
           Sign Up
         </button>
@@ -79,12 +77,23 @@ function renderHeader() {
       <div class="header-action-div">
         <a class="header-action" href="/home">Home</a>
         <a class="header-action" href="/appointments">Appointments</a>
-        <a class="header-action" href="#" onclick="logoutPatient()">Logout</a>
+        <a class="header-action" id="logoutPatientBtn" href="#">Logout</a>
       </div>`;
   }
 
   const headerDiv = document.getElementById(header);
   headerDiv.innerHTML = headerContent;
+
+  document.getElementById("logoutBtn")?.addEventListener("click", (e) => {
+    e.preventDefault(); // don't follow href="#"
+    logout();
+  });
+  document
+    .getElementById("logoutPatientBtn")
+    ?.addEventListener("click", (e) => {
+      e.preventDefault();
+      logoutPatient();
+    });
 }
 
 function logout() {
@@ -95,7 +104,7 @@ function logout() {
   window.location.href = "/";
 }
 
-  // For patient we can retain their "role" as just patient, not loggedPatient, to show login/signup again.
+// For patient we can retain their "role" as just patient, not loggedPatient, to show login/signup again.
 function logoutPatient() {
   // Remove token
   localStorage.removeItem("token");

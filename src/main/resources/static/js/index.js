@@ -1,9 +1,22 @@
 import { API_BASE_URL } from "./utils/config.js";
 import { parseJson } from "./utils/util.js";
+import { openModal } from "./components/modals.js";
 
 const ADMIN_API = API_BASE_URL + "/admin/login";
 const DOCTOR_API = API_BASE_URL + "/doctor/login";
 const PATIENT_API = API_BASE_URL + "/patient/login";
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("adminBtn")?.addEventListener("click", () => {
+    openModal("adminLogin", adminLoginHandler);
+  });
+  document.getElementById("patientBtn")?.addEventListener("click", () => {
+    openModal("patientLogin", patientLoginHandler);
+  });
+  document.getElementById("doctorBtn")?.addEventListener("click", () => {
+    openModal("doctorLogin", doctorLoginHandler);
+  });
+});
 
 export async function adminLoginHandler() {
   await loginHelper("admin", ADMIN_API);

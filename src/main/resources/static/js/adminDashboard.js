@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Add event listener to the "Add Doctor" button
   document.getElementById("addDocBtn")?.addEventListener("click", () => {
-    openModal("addDoctor");
+    openModal("addDoctor", adminAddDoctor);
   });
 });
 

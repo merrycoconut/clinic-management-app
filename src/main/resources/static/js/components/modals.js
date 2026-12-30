@@ -1,7 +1,7 @@
 // TODO-1: how to display and collect availability time
 
-export function openModal(type) {
-  // Attaches a click listener on the modal's submit button that calls window.adminLoginHandler() or window.doctorLoginHandler().
+// onSubmit (optional): called with the click event when the modal's submit button is clicked.
+export function openModal(type, onSubmit) {
   let modalContent = "";
 
   // 'signUpPatient' → inputs for patient details + Sign up button.
@@ -33,7 +33,6 @@ export function openModal(type) {
                 id="patientSignUpBtn"
                 class="btn modal-btn"
                 type="submit"
-                onClick="signupPatient()"
             >
                 Sign up
             </button>
@@ -56,7 +55,7 @@ export function openModal(type) {
             <input id="password" type="password" />
         </section>
         <div class="btns">
-            <button id="adminLoginBtn" class="btn modal-btn" type="submit" onClick="adminLoginHandler()" >Login</button>
+            <button id="adminLoginBtn" class="btn modal-btn" type="submit">Login</button>
             <button class="btn modal-btn close-modal-btn" id="closeModal">
                 Cancel
             </button>
@@ -76,7 +75,7 @@ export function openModal(type) {
             <input id="password" type="password" />
         </section>
         <div class="btns">
-            <button id="doctorLoginBtn" class="btn modal-btn" type="submit" onClick="doctorLoginHandler()">Login</button>
+            <button id="doctorLoginBtn" class="btn modal-btn" type="submit">Login</button>
             <button class="btn modal-btn close-modal-btn" id="closeModal">
                 Cancel
             </button>
@@ -96,7 +95,7 @@ export function openModal(type) {
             <input id="password" type="password" />
         </section>
         <div class="btns">
-            <button id="patientLoginBtn" class="btn modal-btn" type="submit" onClick="patientLoginHandler()">Login</button>
+            <button id="patientLoginBtn" class="btn modal-btn" type="submit">Login</button>
             <button class="btn modal-btn close-modal-btn" id="closeModal">
                 Cancel
             </button>
@@ -133,7 +132,7 @@ export function openModal(type) {
             <input id="availability" type="text" />
         </section>  
         <div class="btns">
-            <button id="doctorSignUpBtn" class="btn modal-btn" type="submit" onClick="adminAddDoctor()">Login</button>
+            <button id="doctorSignUpBtn" class="btn modal-btn" type="submit">Login</button>
             <button class="btn modal-btn close-modal-btn" id="closeModal">
                 Cancel
             </button>
@@ -169,7 +168,6 @@ export function openModal(type) {
             id="bookAppointmentBtn"
             class="btn modal-btn"
             type="submit"
-            onClick="bookAppointment()"
           >
             Book Appointment
           </button>
@@ -201,13 +199,19 @@ export function openModal(type) {
         <button class="btn close-modal-btn" id="closeModal">Cancel</button>`;
   }
 
-  document.getElementById("modal-body").innerHTML = modalContent;
+  const modalBody = document.getElementById("modal-body");
+  modalBody.innerHTML = modalContent;
   document.getElementById("modal").style.display = "flex"; // show modal
 
-  // When closeModal onClick, hide modal
-  document.getElementById("closeModal").onclick = () => {
-    closeModal();
-  };
+  // Search inside the modal, because the header has buttons with the same ids
+  if (onSubmit) {
+    modalBody
+      .querySelector('button[type="submit"]')
+      ?.addEventListener("click", onSubmit);
+  }
+
+  // When the cancel button is clicked, hide modal
+  modalBody.querySelector("#closeModal")?.addEventListener("click", closeModal);
 }
 
 export function closeModal() {

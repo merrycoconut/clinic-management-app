@@ -4,19 +4,23 @@
 import { closeModal, openModal } from "./components/modals.js";
 import { getDoctors, filterDoctors } from "./services/doctorServices.js";
 import { patientSignup, patientLogin } from "./services/patientServices.js";
-import { renderDoctorCards, renderErrorMsg, renderAfterEleErrorMsg } from "./utils/render.js";
+import {
+  renderDoctorCards,
+  renderErrorMsg,
+  renderAfterEleErrorMsg,
+} from "./utils/render.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   loadDoctorCards();
 
   // The Signup button (#patientSignup) → opens the patientSignup modal.
   document.getElementById("patientSignUpBtn")?.addEventListener("click", () => {
-    openModal("signUpPatient");
+    openModal("signUpPatient", signupPatient);
   });
 
   // The Login button (#patientLogin) → opens the patientLogin modal.
   document.getElementById("patientLoginBtn")?.addEventListener("click", () => {
-    openModal("loginPatient");
+    openModal("patientLogin", loginPatient);
   });
 
   document
@@ -85,7 +89,7 @@ async function signupPatient(event) {
     alert("Sign up successfully! ");
     closeModal(); // close sign up modal
     window.location.reload(); // reload page
-    openModal("patientLogin"); // open login modal
+    openModal("patientLogin", loginPatient); // open login modal
   } catch (error) {
     console.error(error);
     renderAfterEleErrorMsg(
@@ -120,5 +124,3 @@ async function loginPatient(event) {
     );
   }
 }
-
-
