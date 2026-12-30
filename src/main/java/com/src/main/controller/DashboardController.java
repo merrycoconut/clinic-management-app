@@ -18,7 +18,7 @@ public class DashboardController {
         this.tokenUtils = tokenUtils;
     }
 
-    @GetMapping("/admin")
+    @GetMapping("/dashboard/admin")
     public String adminDashboard(
             @RequestHeader(value = "Authorization", required = false) String authHeader
     ) {
@@ -31,7 +31,7 @@ public class DashboardController {
 
     }
 
-    @GetMapping("/doctor")
+    @GetMapping("/dashboard/doctor")
 
     public String doctorDashboard(
             @RequestHeader(value = "Authorization", required = false) String authHeader
