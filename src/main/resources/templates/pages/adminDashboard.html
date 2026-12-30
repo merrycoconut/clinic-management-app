@@ -6,12 +6,12 @@
     <title>Admin Dashboard</title>
     <link rel="stylesheet" href="/css/style.css" />
     <link rel="stylesheet" href="/css/adminDashboard.css" />
-    <!-- <link rel="stylesheet" th:href="@{/css/style.css}" /> -->
-    <!-- <link rel="stylesheet" th:href="@{/css/adminDashboard.css}" /> -->
-    <script th:src="@{/js/utils/render.js}" defer></script>
-    <script th:src="@{/js/utils/util.js}" defer></script>
-    <script th:src="@{/js/components/header.js}" defer></script>
-    <script th:src="@{/js/components/footer.js}" defer></script>
+    <script type="module" src="/js/utils/render.js" defer></script>
+    <script type="module" src="/js/utils/util.js" defer></script>
+    <script type="module" src="/js/components/header.js" defer></script>
+    <script type="module" src="/js/components/footer.js" defer></script>
+    <script type="module" src="/js/components/doctorCard.js" defer></script>
+    <script type="module" src="/js/adminDashboard.js" defer></script>
   </head>
   <body>
     <div class="container">
@@ -57,16 +57,5 @@
     <div id="modal" class="modal">
       <div id="modal-body" class="modal-body"></div>
     </div>
-
-    <script
-      type="module"
-      src="/js/adminDashboard.js"
-      defer
-    ></script>
-    <script
-      type="module"
-      src="/js/components/doctorCard.js"
-      defer
-    ></script>
   </body>
 </html>
