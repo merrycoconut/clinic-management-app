@@ -1,6 +1,12 @@
 // Clears the saved login, and asks the backend to delete the dashboard cookie,
 // which JavaScript can't access.
 export function clearLogin() {
+  if (localStorage.getItem("userRole") === "admin") {
+    fetch("/admin/logout", { method: "POST", keepalive: true }).catch(
+      console.error,
+    );
+  }
+
   localStorage.removeItem("userRole");
   localStorage.removeItem("token");
 }

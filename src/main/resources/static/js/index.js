@@ -57,7 +57,7 @@ async function loginHelper(role, API) {
     const data = await parseJson(response);
 
     if (!response.ok) {
-      alert("Invalid credentials! ");
+      alert(data.message);
       return;
     }
 

@@ -1,6 +1,7 @@
 package com.src.main.controller;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
 
@@ -20,15 +21,12 @@ public class DashboardController {
 
     @GetMapping("/dashboard/admin")
     public String adminDashboard(
-            @RequestHeader(value = "Authorization", required = false) String authHeader
+            @CookieValue(value = "adminToken", required = false) String token
     ) {
-
-        if (!tokenService.validateToken(tokenService.extractIdentifier(authHeader), "admin")) {
-            return "redirect:/"; // redirect to homepage
+        if (!tokenService.validateToken(token, "admin")) {
+            return "redirect:/";
         }
-
         return "pages/adminDashboard";
-
     }
 
     @GetMapping("/dashboard/doctor")
