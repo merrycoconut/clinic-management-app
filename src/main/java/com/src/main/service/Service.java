@@ -49,18 +49,18 @@ public class Service {
         return new ResponseEntity<>(Map.of("message", "Valid successfully. "), HttpStatus.OK);
     }
 
-    public ResponseEntity<Map<String, String>> validateAdmin(Admin receivedAdmin) {
-        if (receivedAdmin == null) {
+    public ResponseEntity<Map<String, String>> validateAdmin(LoginDTO login) {
+        if (login == null) {
             return new ResponseEntity<>(Map.of("message", "Invalid admin"), HttpStatus.BAD_REQUEST);
         }
 
         try {
-            Admin admin = adminRepository.findByUsername(receivedAdmin.getUsername());
-            if (admin == null || !receivedAdmin.getpassword().equals((admin.getpassword()))) {
+            Admin admin = adminRepository.findByUsername(login.getIdentifier());
+            if (admin == null || !login.getPassword().equals((admin.getpassword()))) {
                 return new ResponseEntity<>(Map.of("message", "Invalid credentials. "), HttpStatus.UNAUTHORIZED);
             }
 
-            String token = tokenService.generateToken(receivedAdmin.getUsername());
+            String token = tokenService.generateToken(login.getIdentifier());
             return new ResponseEntity<>(Map.of("res", token), HttpStatus.OK);
         } catch (Exception e) {
             System.err.println(e);

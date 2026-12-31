@@ -42,4 +42,9 @@ public class DashboardController {
 
         return "pages/doctorDashboard";
     }
+
+    @GetMapping("/dashboard/patient")
+    public String patientDashboard() {
+        return "pages/patientDashboard";
+    }
 }

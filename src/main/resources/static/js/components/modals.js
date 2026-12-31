@@ -69,8 +69,8 @@ export function openModal(type, onSubmit) {
     modalContent = `
         <h3>Doctor Login</h3>
         <section class="input-section">
-            <label for="email"> Email</label>
-            <input id="email" type="email" />
+            <label for="username"> Email</label>
+            <input id="username" type="email" />
         </section>
         <section class="input-section">
             <label for="password"> Password</label>
@@ -90,8 +90,8 @@ export function openModal(type, onSubmit) {
         <h3>Patient Login</h3>
         <form id="form">
             <section class="input-section">
-                <label for="email"> Email</label>
-                <input id="email" name="identifier" type="email" />
+                <label for="username"> Email</label>
+                <input id="username" name="identifier" type="email" />
             </section>
             <section class="input-section">
                 <label for="password"> Password</label>

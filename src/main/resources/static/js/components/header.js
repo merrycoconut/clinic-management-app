@@ -1,15 +1,14 @@
 // addDocBtn, patientLoginBtn and patientSignUpBtn get their click listeners in
 // adminDashboard.js and patientDashboard.js.
 
-import { tokenCheck } from "../utils/util.js";
+import { clearLogin, tokenCheck } from "../utils/util.js";
 
 document.addEventListener("DOMContentLoaded", renderHeader);
 
 function renderHeader() {
   // Checks the current page.We don't want to show the role-based header on the homepage
   if (window.location.pathname.endsWith("/")) {
-    localStorage.removeItem("userRole");
-    localStorage.removeItem("token");
+    clearLogin();
   }
 
   //  Looks at the user's role and login token in localStorage ,to determine which header layout to show.
@@ -17,7 +16,7 @@ function renderHeader() {
   const token = localStorage.getItem("token");
 
   // Add the condition to check invalid handle button.
-  if (role === "loggedPatient" || role === "admin" || role === "doctor") {
+  if (role === "patient" || role === "admin" || role === "doctor") {
     if (!tokenCheck(token)) {
       return;
     }
@@ -52,8 +51,8 @@ function renderHeader() {
       </div>`;
   }
 
-  // patient: Show "Login" and "Sign Up"
-  if (role == "patient") {
+  // Logged out (no role) on the patient page: Show "Login" and "Sign Up"
+  if (!role && window.location.pathname === "/dashboard/patient") {
     headerContent += `
       <div class="header-action-div">
         <button
@@ -71,8 +70,8 @@ function renderHeader() {
       </div>`;
   }
 
-  // loggedPatient: Show "Home", "Appointments", and Logout
-  if (role == "loggedPatient") {
+  // patient: Show "Home", "Appointments", and Logout
+  if (role == "patient") {
     headerContent += `
       <div class="header-action-div">
         <a class="header-action" href="/home">Home</a>
@@ -97,20 +96,14 @@ function renderHeader() {
 }
 
 function logout() {
-  //Remove both token and userRole from localStorage.
-  localStorage.removeItem("userRole");
-  localStorage.removeItem("token");
+  clearLogin();
 
   window.location.href = "/";
 }
 
-// For patient we can retain their "role" as just patient, not loggedPatient, to show login/signup again.
+// Return to the patient page, which shows login/signup again when no role is set.
 function logoutPatient() {
-  // Remove token
-  localStorage.removeItem("token");
+  clearLogin();
 
-  // Set role back to "patient"
-  localStorage.setItem("userRole", "patient");
-
-  window.location.href = "/patientDashboard.html";
+  window.location.href = "/dashboard/patient";
 }

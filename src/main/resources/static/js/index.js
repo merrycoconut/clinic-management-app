@@ -6,6 +6,12 @@ const ADMIN_API = API_BASE_URL + "/admin/login";
 const DOCTOR_API = API_BASE_URL + "/doctor/login";
 const PATIENT_API = API_BASE_URL + "/patient/login";
 
+const DASHBOARDS = {
+  admin: "/dashboard/admin",
+  doctor: "/dashboard/doctor",
+  patient: "/dashboard/patient",
+};
+
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("adminBtn")?.addEventListener("click", () => {
     openModal("adminLogin", adminLoginHandler);
@@ -30,11 +36,17 @@ export async function patientLoginHandler() {
   await loginHelper("patient", PATIENT_API);
 }
 
+// Saves the logged-in user's role and opens the matching dashboard.
+function selectRole(role) {
+  localStorage.setItem("userRole", role);
+  window.location.href = DASHBOARDS[role];
+}
+
 async function loginHelper(role, API) {
   try {
-    const email = document.getElementById("email").value;
+    const identifier = document.getElementById("username").value;
     const password = document.getElementById("password").value;
-    const roleInfo = { email, password };
+    const roleInfo = { identifier, password };
 
     const response = await fetch(API, {
       method: "POST",
@@ -49,7 +61,7 @@ async function loginHelper(role, API) {
       return;
     }
 
-    localStorage.setItem("token", data.token);
+    localStorage.setItem("token", data.res);
     selectRole(role);
   } catch (error) {
     console.error(error);

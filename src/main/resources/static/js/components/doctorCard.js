@@ -42,11 +42,11 @@ export function createDoctorCard(doctor) {
   // Conditionally Add Buttons Based on Role
   if (role === "admin") {
     btn = createDeleteBtn(doctor);
-  } else if (role === "patient") {
+  } else if (!role) {
     btn = createBookBtn(() => {
       alert("Patient needs to login first.");
     });
-  } else if (role === "loggedPatient") {
+  } else if (role === "patient") {
     btn = createBookBtn(async (e) => {
       const token = localStorage.getItem("token");
       const patientData = await getPatientData(token);

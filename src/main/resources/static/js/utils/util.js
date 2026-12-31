@@ -1,6 +1,13 @@
+// Clears the saved login, and asks the backend to delete the dashboard cookie,
+// which JavaScript can't access.
+export function clearLogin() {
+  localStorage.removeItem("userRole");
+  localStorage.removeItem("token");
+}
+
 export function tokenCheck(token) {
   if (!token) {
-    localStorage.removeItem("userRole");
+    clearLogin();
     alert("Session expired or invalid login. Please log in again to continue.");
     window.location.href = "/";
     return {

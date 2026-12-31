@@ -67,7 +67,7 @@ public class PatientController {
 
     @PostMapping("/login")
     public ResponseEntity<Map<String, String>> patientLogin(
-            @RequestBody LoginDTO login
+            @Valid @RequestBody LoginDTO login
     ) {
         return service.validatePatientLogin(login);
     }
