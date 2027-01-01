@@ -1,8 +1,10 @@
 package com.src.main.controller;
 
+import java.time.Duration;
 import java.time.LocalDate;
 import java.util.Map;
 
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -81,7 +83,14 @@ public class DoctorController {
 
     @PostMapping("/login")
     public ResponseEntity<Map<String, String>> doctorLogin(@RequestBody LoginDTO login) {
-        return doctorService.validateDoctor(login);
+        ResponseEntity<Map<String, String>> res = doctorService.validateDoctor(login);
+        if (res.getStatusCode() != HttpStatus.OK){
+            return res;
+        }
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, tokenUtils.tokenCookie(res.getBody().get("res"), Duration.ofDays(7)))
+                .body(res.getBody());
     }
 
     @PutMapping

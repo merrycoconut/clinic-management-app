@@ -154,15 +154,20 @@ public class Service {
             return new ResponseEntity<>(Map.of("message", "Invalid login. "), HttpStatus.BAD_REQUEST);
         }
 
-        Patient patient = patientRepository.findByEmail(login.getIdentifier());
+        try {
+            Patient patient = patientRepository.findByEmail(login.getIdentifier());
+            if (patient == null || !patient.getPassword().equals(login.getPassword())) {
+                return new ResponseEntity<>(Map.of("message", "Invalid login. "), HttpStatus.BAD_REQUEST);
+            }
 
-        if (patient == null || !patient.getPassword().equals(login.getPassword())) {
-            return new ResponseEntity<>(Map.of("message", "Invalid login. "), HttpStatus.BAD_REQUEST);
+            String token = tokenService.generateToken(login.getIdentifier());
+
+            return new ResponseEntity<>(Map.of("res", token), HttpStatus.OK);
+        } catch (Exception e) {
+            System.err.println(e);
+            return new ResponseEntity<>(Map.of("message", "Internal error. "), HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
-        String token = tokenService.generateToken(login.getIdentifier());
-
-        return new ResponseEntity<>(Map.of("res", token), HttpStatus.OK);
     }
 
     public ResponseEntity<Map<String, Object>> filterPatient(String condition, String name, String token) {

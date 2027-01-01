@@ -1,7 +1,9 @@
 package com.src.main.controller;
 
+import java.time.Duration;
 import java.util.Map;
 
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -69,7 +71,16 @@ public class PatientController {
     public ResponseEntity<Map<String, String>> patientLogin(
             @Valid @RequestBody LoginDTO login
     ) {
-        return service.validatePatientLogin(login);
+
+        ResponseEntity<Map<String, String>> res = service.validatePatientLogin(login);
+        if (res.getStatusCode() != HttpStatus.OK) {
+            return res;
+        }
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE,
+                        tokenUtils.tokenCookie(res.getBody().get("res"), Duration.ofDays(7)))
+                .body(res.getBody());
     }
 
     @GetMapping("/{id}/appointments")

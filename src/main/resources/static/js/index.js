@@ -36,12 +36,6 @@ export async function patientLoginHandler() {
   await loginHelper("patient", PATIENT_API);
 }
 
-// Saves the logged-in user's role and opens the matching dashboard.
-function selectRole(role) {
-  localStorage.setItem("userRole", role);
-  window.location.href = DASHBOARDS[role];
-}
-
 async function loginHelper(role, API) {
   try {
     const identifier = document.getElementById("username").value;
@@ -62,7 +56,10 @@ async function loginHelper(role, API) {
     }
 
     localStorage.setItem("token", data.res);
-    selectRole(role);
+    localStorage.setItem("userRole", role);
+
+    // opens the matching dashboard.
+    window.location.href = DASHBOARDS[role];
   } catch (error) {
     console.error(error);
     alert("Something went wrong. Please try again.");
